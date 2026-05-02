@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Sa7ar 💖</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right,#ff758c,#ff7eb3);
+    text-align:center;
+    color:white;
+}
+
+input,button {
+    padding:10px;
+    margin:10px;
+    border-radius:10px;
+    border:none;
+}
+
+button {
+    background:#ff4d6d;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<h1>💖 For Sa7ar</h1>
+
+<input id="answer" placeholder="Type your answer...">
+<br>
+<button onclick="sendAnswer()">Send 💌</button>
+
+<script>
+
+function sendAnswer(){
+    let val = document.getElementById("answer").value;
+    if(!val) return;
+
+    // store in shared space (simple global storage simulation)
+    let data = JSON.parse(localStorage.getItem("loveAnswers") || "[]");
+    data.push(val);
+    localStorage.setItem("loveAnswers", JSON.stringify(data));
+
+    alert("Sent 💖");
+    document.getElementById("answer").value = "";
+}
+
+</script>
+
+</body>
+</html>
